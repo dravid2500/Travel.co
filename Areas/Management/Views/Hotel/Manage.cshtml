@@ -1,0 +1,75 @@
+@model IEnumerable<assignment.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Manage Hotels";
+}
+
+<h1>Manage Hotels</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<p>
+    <a asp-area="Management"
+       asp-controller="Hotel"
+       asp-action="Create"
+       class="btn btn-primary">
+        Add New Hotel
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>City</th>
+        <th>Rating</th>
+        <th>Price Per Night</th>
+        <th>Available Rooms</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var hotel in Model)
+    {
+        <tr>
+            <td>@hotel.Name</td>
+            <td>@hotel.City</td>
+            <td>@hotel.Rating</td>
+            <td>@hotel.PricePerNight.ToString("C")</td>
+            <td>@hotel.AvailableRooms</td>
+
+            <td>
+                <a asp-area=""
+                   asp-controller="Hotel"
+                   asp-action="Details"
+                   asp-route-id="@hotel.Id"
+                   class="btn btn-info btn-sm">
+                    View Details
+                </a>
+
+                <a asp-area="Management"
+                   asp-controller="Hotel"
+                   asp-action="Edit"
+                   asp-route-id="@hotel.Id"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a asp-area="Management"
+                   asp-controller="Hotel"
+                   asp-action="Delete"
+                   asp-route-id="@hotel.Id"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

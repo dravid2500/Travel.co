@@ -1,0 +1,192 @@
+
+@model IEnumerable<assignment.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Hotels";
+}
+
+<div class="container hotel-page">
+    <div class="hotel-heading">
+        <h1>Explore Hotels</h1>
+        <p>Find the perfect place to stay for your next trip.</p>
+    </div>
+
+    <div class="hotel-layout">
+        <aside class="hotel-filters">
+            <h4>Filter Hotels</h4>
+
+            <form asp-area=""
+                  asp-controller="Hotel"
+                  asp-action="Index"
+                  method="get"
+                  class="auto-filter-form">
+
+                <div class="filter-group">
+                    <label for="city">Location</label>
+                    <input type="text"
+                           id="city"
+                           name="city"
+                           value="@ViewBag.City"
+                           class="form-control"
+                           placeholder="Enter city..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="minimumRating">Minimum Rating</label>
+                    <select id="minimumRating" name="minimumRating" class="form-select">
+                        <option value="">Any rating</option>
+                        <option value="3" selected="@(ViewBag.MinimumRating == 3)">3+ Stars</option>
+                        <option value="4" selected="@(ViewBag.MinimumRating == 4)">4+ Stars</option>
+                        <option value="5" selected="@(ViewBag.MinimumRating == 5)">5 Stars</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="roomsNeeded">Rooms Needed</label>
+                    <input type="number"
+                           id="roomsNeeded"
+                           name="roomsNeeded"
+                           value="@ViewBag.RoomsNeeded"
+                           min="1"
+                           class="form-control"
+                           placeholder="Number of rooms" />
+                </div>
+
+                <hr />
+
+                <h5>Price Per Night</h5>
+
+                <div class="filter-group">
+                    <label for="minPrice">Minimum Price</label>
+                    <input type="number"
+                           id="minPrice"
+                           name="minPrice"
+                           value="@ViewBag.MinPrice"
+                           min="0"
+                           step="0.01"
+                           class="form-control"
+                           placeholder="Minimum price" />
+                </div>
+
+                <div class="filter-group">
+                    <label for="maxPrice">Maximum Price</label>
+                    <input type="number"
+                           id="maxPrice"
+                           name="maxPrice"
+                           value="@ViewBag.MaxPrice"
+                           min="0"
+                           step="0.01"
+                           class="form-control"
+                           placeholder="Maximum price" />
+                </div>
+
+                <hr />
+
+                <div class="filter-group">
+                    <label for="sortOrder">Sort By</label>
+                    <select id="sortOrder" name="sortOrder" class="form-select">
+                        <option value="" selected="@(string.IsNullOrEmpty(ViewBag.SortOrder))">Hotel Name</option>
+                        <option value="price_asc" selected="@(ViewBag.SortOrder == "price_asc")">
+                            Price: Low to High
+                        </option>
+                        <option value="price_desc" selected="@(ViewBag.SortOrder == "price_desc")">
+                            Price: High to Low
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-3">
+                    Apply Filters
+                </button>
+
+                <a asp-area=""
+                   asp-controller="Hotel"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Clear Filters
+                </a>
+            </form>
+        </aside>
+
+        <section class="hotel-results">
+            <h4>Available Hotels</h4>
+
+            @if (Model.Any())
+            {
+                <div class="hotel-list">
+                    @foreach (var hotel in Model)
+                    {
+                        <div class="hotel-card">
+                            <div class="hotel-image">
+                                @if (!string.IsNullOrWhiteSpace(hotel.ImageUrl))
+                                {
+                                    <img src="@hotel.ImageUrl" alt="@hotel.Name" />
+                                }
+                                else
+                                {
+                                    <div class="no-hotel-image">
+                                        <i class="fa-solid fa-hotel"></i>
+                                        <span>No image available</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="hotel-information">
+                                <div class="hotel-main-info">
+                                    <h3>@hotel.Name</h3>
+
+                                    <p class="hotel-location">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        @hotel.City
+                                    </p>
+
+                                    <div class="hotel-rating">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= hotel.Rating)
+                                            {
+                                                <i class="fa-solid fa-star"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fa-regular fa-star"></i>
+                                            }
+                                        }
+                                    </div>
+
+                                    <div class="hotel-amenities">
+                                        @foreach (var amenity in hotel.Amenities)
+                                        {
+                                            <span>@amenity</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="hotel-side-info">
+                                    <h4>@hotel.PricePerNight.ToString("C")</h4>
+                                    <span>per night</span>
+                                    <p>@hotel.AvailableRooms rooms available</p>
+
+                                    <a asp-area=""
+                                       asp-controller="Hotel"
+                                       asp-action="Details"
+                                       asp-route-id="@hotel.Id"
+                                       class="btn btn-primary">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="no-hotels">
+                    <h5>No hotels found</h5>
+                    <p>Try changing your filters to find available hotels.</p>
+                </div>
+            }
+        </section>
+    </div>
+</div>

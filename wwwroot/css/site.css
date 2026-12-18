@@ -1,0 +1,713 @@
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.home-container {
+  padding-top: 5px;
+  padding-bottom: 10px;
+}
+
+.home-intro {
+  text-align: center;
+  padding: 5px 0 10px;
+  margin-bottom: 5px;
+}
+
+.home-intro h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.home-intro p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.hotel-section {
+  margin-top: 5px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 5px 45px;
+}
+
+.carousel-stage {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+}
+
+/* Home page hotel carousel cards */
+
+.carousel-hotel-card {
+  position: absolute;
+  top: 0;
+  width: 36%;
+  height: 225px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.carousel-hotel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-hotel-card.left {
+  left: 12%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.carousel-hotel-card.center {
+  left: 50%;
+  width: 48%;
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-hotel-card.right {
+  left: 88%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 5;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  background: #333;
+  color: white;
+  font-size: 18px;
+}
+
+.carousel-arrow:hover {
+  background: #555;
+}
+
+.carousel-arrow.previous {
+  left: 0;
+}
+
+.carousel-arrow.next {
+  right: 0;
+}
+
+.home-hotel-information {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 5px auto 15px;
+  min-height: 45px;
+  white-space: nowrap;
+}
+
+.hotel-details-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotel-details-info h3 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.hotel-details-info strong {
+  font-size: 15px;
+}
+
+.hotel-details-info span {
+  font-size: 14px;
+}
+
+.hotel-details-info .hotel-rating {
+  margin-left: 5px;
+}
+
+.hotel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hotel-actions .btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   HOTEL INDEX PAGE
+========================================= */
+
+.hotel-page {
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+.hotel-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hotel-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.hotel-filters {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  background: #fff;
+}
+
+.hotel-filters h4 {
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  margin-bottom: 16px;
+}
+
+.filter-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.hotel-results h4 {
+  margin-bottom: 18px;
+}
+
+.hotel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Hotel listing cards */
+
+.hotel-card {
+  display: flex;
+  width: 100%;
+  min-height: 210px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.hotel-image {
+  flex: 0 0 280px;
+  height: 210px;
+}
+
+.hotel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 18px 25px;
+  gap: 20px;
+}
+
+.hotel-main-info h3 {
+  margin-bottom: 8px;
+}
+
+.hotel-location {
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.hotel-rating {
+  color: #ffc107;
+  margin-bottom: 12px;
+}
+
+.hotel-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hotel-amenities span {
+  display: inline-block;
+  background: #f1f3f5;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.hotel-side-info {
+  text-align: right;
+  min-width: 150px;
+}
+
+.hotel-side-info h4 {
+  margin-bottom: 0;
+}
+
+.hotel-side-info span {
+  color: #777;
+  font-size: 14px;
+}
+
+.hotel-side-info p {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.no-hotels {
+  text-align: center;
+  padding: 50px 20px;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   FLIGHT HOME PAGE
+========================================= */
+
+.flight-section {
+  margin-top: 5px;
+  padding-top: 5px;
+}
+
+.flight-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.flight-heading h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.flight-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 5px 12px;
+  scroll-behavior: smooth;
+}
+
+.flight-card {
+  flex: 0 0 300px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.flight-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.flight-top h4 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.flight-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #198754;
+}
+
+.flight-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.flight-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.flight-card .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .hotel-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-card {
+    flex-direction: column;
+  }
+
+  .hotel-image {
+    flex: none;
+    width: 100%;
+  }
+
+  .hotel-information {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hotel-side-info {
+    text-align: left;
+  }
+
+  .home-hotel-information {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .carousel-wrapper {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .carousel-hotel-card {
+    width: 45%;
+  }
+
+  .carousel-hotel-card.center {
+    width: 60%;
+  }
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+  min-height: 70vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: #666;
+  margin-bottom: 0;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.login-options a,
+.login-register a,
+.login-external a {
+  text-decoration: none;
+}
+
+.login-register {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.login-register p {
+  margin-bottom: 10px;
+}
+
+.login-external {
+  margin-top: 25px;
+}
+
+.login-external h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .login-options {
+    flex-wrap: wrap;
+  }
+}
+
+.no-hotel-image {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f1f3f5;
+  color: #777;
+  font-size: 14px;
+}
+
+.no-hotel-image i {
+  font-size: 36px;
+}
+
+.no-car-image {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f1f3f5;
+  color: #777;
+  font-size: 14px;
+}
+
+.no-car-image i {
+  font-size: 36px;
+}
+
+.customer-reviews {
+  margin-bottom: 40px;
+}
+
+.review-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 15px;
+  background: #fff;
+}
+
+.review-card p {
+  margin-bottom: 10px;
+}
+
+.review-stars .empty-star {
+  color: #ccc;
+}
+
+.flight-details-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #1769aa;
+    text-decoration: none;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.details-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.airline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.airline-heading span {
+    color: #777;
+}
+
+.route-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.location {
+    flex: 1;
+}
+
+.location h2 {
+    margin: 12px 0;
+}
+
+.location h3 {
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.location p {
+    color: #777;
+}
+
+.label {
+    color: #777;
+    font-size: 14px;
+}
+
+.route-arrow {
+    color: #888;
+    padding: 0 15px;
+}
+
+.flight-information {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding: 25px 0;
+}
+
+.details-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.back-button {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .route-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .route-arrow {
+        transform: rotate(90deg);
+    }
+
+    .flight-information {
+        gap: 25px;
+    }
+}
+

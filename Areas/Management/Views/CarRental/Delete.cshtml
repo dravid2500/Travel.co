@@ -1,0 +1,39 @@
+
+@model assignment.Models.CarRental
+
+@{
+    ViewData["Title"] = "Delete Car Rental";
+}
+
+<h1>Delete Car Rental</h1>
+
+<h3>Are you sure you want to delete this car rental?</h3>
+
+<div class="card p-3 mb-3">
+    <dl class="row">
+        <dt class="col-sm-3">Rental Company</dt>
+        <dd class="col-sm-9">@Model.RentalCompany</dd>
+
+        <dt class="col-sm-3">Car Model</dt>
+        <dd class="col-sm-9">@Model.CarModel</dd>
+
+        <dt class="col-sm-3">Car Type</dt>
+        <dd class="col-sm-9">@Model.CarType</dd>
+
+        <dt class="col-sm-3">Pickup Location</dt>
+        <dd class="col-sm-9">@Model.PickupLocation</dd>
+
+        <dt class="col-sm-3">Price Per Day</dt>
+        <dd class="col-sm-9">@Model.PricePerDay.ToString("C")</dd>
+
+        <dt class="col-sm-3">Cars Available</dt>
+        <dd class="col-sm-9">@Model.CarsAvailable</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="CarRentalId" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Manage" class="btn btn-secondary">Cancel</a>
+</form>

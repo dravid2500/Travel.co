@@ -1,0 +1,80 @@
+
+@model IEnumerable<assignment.Models.Flight>
+
+@{
+    ViewData["Title"] = "Manage Flights";
+}
+
+<h1>Manage Flights</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<p>
+    <a asp-area="Management"
+       asp-controller="Flight"
+       asp-action="Create"
+       class="btn btn-primary">
+        Add New Flight
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Airline</th>
+        <th>Departure City</th>
+        <th>Arrival City</th>
+        <th>Departure</th>
+        <th>Arrival</th>
+        <th>Price</th>
+        <th>Available Seats</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var flight in Model)
+    {
+        <tr>
+            <td>@flight.Airline</td>
+            <td>@flight.DepartureCity</td>
+            <td>@flight.ArrivalCity</td>
+            <td>@flight.DepartureTime.ToString("g")</td>
+            <td>@flight.ArrivalTime.ToString("g")</td>
+            <td>@flight.Price.ToString("C")</td>
+            <td>@flight.AvailableSeats</td>
+
+            <td>
+                <a asp-area="Management"
+                   asp-controller="Flight"
+                   asp-action="Details"
+                   asp-route-id="@flight.Id"
+                   class="btn btn-info btn-sm">
+                    View Details
+                </a>
+
+                <a asp-area="Management"
+                   asp-controller="Flight"
+                   asp-action="Edit"
+                   asp-route-id="@flight.Id"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a asp-area="Management"
+                   asp-controller="Flight"
+                   asp-action="Delete"
+                   asp-route-id="@flight.Id"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,115 @@
+﻿
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to access your travel bookings.</p>
+        </div>
+
+        <form id="account" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"
+                 role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">
+                    Email Address
+                </label>
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="name@example.com" />
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">
+                    Password
+                </label>
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       aria-required="true"
+                       placeholder="Enter your password" />
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="login-options mb-4">
+                <label asp-for="Input.RememberMe"
+                       class="form-check-label">
+                    <input asp-for="Input.RememberMe"
+                           class="form-check-input" />
+                    Remember me
+                </label>
+
+                <a asp-page="./ForgotPassword">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button id="login-submit"
+                    type="submit"
+                    class="btn btn-primary w-100">
+                Log In
+            </button>
+
+            <div class="login-register">
+                <p>
+                    Don't have an account?
+                    <a asp-page="./Register"
+                       asp-route-returnUrl="@Model.ReturnUrl">
+                        Register
+                    </a>
+                </p>
+
+                <a asp-page="./ResendEmailConfirmation">
+                    Resend email confirmation
+                </a>
+            </div>
+
+        </form>
+
+        @if (Model.ExternalLogins?.Count > 0)
+        {
+            <div class="login-external">
+                <hr />
+                <h3>Other login options</h3>
+
+                <form id="external-account"
+                      asp-page="./ExternalLogin"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit"
+                                class="btn btn-outline-secondary w-100 mb-2"
+                                name="provider"
+                                value="@provider.Name">
+                            @provider.DisplayName
+                        </button>
+                    }
+                </form>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

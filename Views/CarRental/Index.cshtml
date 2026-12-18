@@ -1,0 +1,91 @@
+
+@model IEnumerable<assignment.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Car Rentals";
+}
+
+<h1>Car Rentals</h1>
+
+<form asp-controller="CarRental" asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label for="pickupLocation" class="form-label">Pickup Location</label>
+            <input type="text" name="pickupLocation" id="pickupLocation"
+                   class="form-control" placeholder="Enter pickup location" />
+        </div>
+
+        <div class="col-md-4">
+            <label for="carType" class="form-label">Car Type</label>
+            <select name="carType" id="carType" class="form-select">
+                <option value="">All Car Types</option>
+                <option value="Economy">Economy</option>
+                <option value="Compact">Compact</option>
+                <option value="SUV">SUV</option>
+                <option value="Luxury">Luxury</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Search</button>
+            <a asp-controller="CarRental" asp-action="Index"
+               class="btn btn-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var car in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+
+                @if (!string.IsNullOrWhiteSpace(car.ImageUrl))
+                {
+                    <img src="@car.ImageUrl"
+                         alt="@car.CarModel"
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;" />
+                }
+                else
+                {
+                    <div class="no-car-image">
+                        <i class="fa-solid fa-car"></i>
+                        <span>No image available</span>
+                    </div>
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title">@car.CarModel</h5>
+
+                    <p class="card-text">
+                        <strong>Rental Company:</strong> @car.RentalCompany
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Car Type:</strong> @car.CarType
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Pickup Location:</strong> @car.PickupLocation
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Price Per Day:</strong> @car.PricePerDay.ToString("C")
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Cars Available:</strong> @car.CarsAvailable
+                    </p>
+
+                    <a asp-controller="CarRental"
+                       asp-action="Details"
+                       asp-route-id="@car.CarRentalId"
+                       class="btn btn-primary">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

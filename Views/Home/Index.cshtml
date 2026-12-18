@@ -1,0 +1,164 @@
+﻿
+@model assignment.Models.HomePage
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container home-container">
+
+    <!-- HOME INTRODUCTION -->
+    <section class="home-intro">
+        <h1>Welcome to Our Travel Booking Website</h1>
+        <p>Find your next destination with our hotel and flight options.</p>
+    </section>
+
+    <!-- HOTEL CAROUSEL -->
+    <section class="hotel-section">
+
+        <h2 class="text-center section-title">Featured Hotels</h2>
+
+        @if (Model.Hotels.Count == 3)
+        {
+            <div class="carousel-wrapper">
+
+                <button type="button"
+                        id="previousHotel"
+                        class="carousel-arrow previous"
+                        aria-label="Previous hotel">
+                    &#10094;
+                </button>
+
+                <div class="carousel-stage">
+
+                    @foreach (var hotel in Model.Hotels)
+                    {
+                        <div class="carousel-hotel-card"
+                             data-name="@hotel.Name"
+                             data-price="@hotel.PricePerNight.ToString("C")"
+                             data-rating="@hotel.Rating"
+                             data-details-url="@Url.Action("Details", "Hotel", new { area = "", id = hotel.Id })">
+
+                            <img src="@hotel.ImageUrl"
+                                 alt="@hotel.Name" />
+
+                        </div>
+                    }
+
+                </div>
+
+                <button type="button"
+                        id="nextHotel"
+                        class="carousel-arrow next"
+                        aria-label="Next hotel">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <!-- SELECTED HOTEL INFORMATION -->
+            <div class="home-hotel-information">
+
+                <div class="hotel-details-info">
+                    <h3 id="hotelName"></h3>
+
+                    <strong id="hotelPrice"></strong>
+                    <span>per night</span>
+
+                    <span class="hotel-rating">
+                        <span id="hotelRating"></span>
+                    </span>
+                </div>
+
+                <div class="hotel-actions">
+                    <a id="hotelDetails"
+                       href="#"
+                       class="btn btn-primary">
+                        View Details
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Hotel"
+                       asp-action="Index"
+                       class="btn btn-outline-primary">
+                        View All Hotels
+                    </a>
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <p class="text-center">
+                Not enough hotels are available to display the carousel.
+            </p>
+        }
+
+    </section>
+
+    <!-- FLIGHT PREVIEW -->
+    <section class="flight-section">
+
+        <div class="flight-heading">
+            <h2>Featured Flights</h2>
+
+            <a asp-area=""
+               asp-controller="Flight"
+               asp-action="Index"
+               class="btn btn-outline-primary btn-sm">
+                View All Flights
+            </a>
+        </div>
+
+        @if (Model.Flights.Any())
+        {
+            <div class="flight-carousel">
+
+                @foreach (var flight in Model.Flights)
+                {
+                    <div class="flight-card">
+
+                        <div class="flight-top">
+                            <h4>@flight.Airline</h4>
+                            <strong class="flight-price">
+                                @flight.Price.ToString("C")
+                            </strong>
+                        </div>
+
+                        <div class="flight-route">
+                            <strong>@flight.DepartureCity</strong>
+                            <span>→</span>
+                            <strong>@flight.ArrivalCity</strong>
+                        </div>
+
+                        <div class="flight-bottom">
+                            <span>
+                                @flight.DepartureTime.ToString("MMM dd")
+                                · @flight.DepartureTime.ToString("h:mm tt")
+                                - @flight.ArrivalTime.ToString("h:mm tt")
+                            </span>
+
+                            <span>@flight.AvailableSeats seats</span>
+                        </div>
+
+                        <a asp-area=""
+                           asp-controller="Flight"
+                           asp-action="Details"
+                           asp-route-id="@flight.Id"
+                           class="btn btn-primary btn-sm">
+                            View Details
+                        </a>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <p>No flights are currently available.</p>
+        }
+
+    </section>
+
+</div>

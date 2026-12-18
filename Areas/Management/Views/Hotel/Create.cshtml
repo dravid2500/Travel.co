@@ -1,0 +1,122 @@
+
+@model assignment.Models.Hotel
+
+@{
+    ViewData["Title"] = "Create Hotel";
+}
+
+<h1>Create Hotel</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PricePerNight" class="form-label"></label>
+        <input asp-for="PricePerNight" class="form-control" />
+        <span asp-validation-for="PricePerNight" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AvailableRooms" class="form-label"></label>
+        <input asp-for="AvailableRooms" class="form-control" />
+        <span asp-validation-for="AvailableRooms" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Amenities</label>
+        <input name="amenitiesInput"
+               class="form-control"
+               placeholder="WiFi, Pool, Parking" />
+    </div>
+
+    <hr />
+
+    <h4>Hotel Image (Optional)</h4>
+    <p class="text-muted">
+        Upload an image or provide an image URL. If you provide both, the uploaded image will be used.
+    </p>
+
+    <div class="mb-3">
+        <label for="imageFile" class="form-label">Upload Image</label>
+        <input type="file"
+               name="imageFile"
+               id="imageFile"
+               class="form-control"
+               accept=".jpg,.jpeg,.png,.webp" />
+    </div>
+
+    <div class="mb-3">
+        <label for="imageUrl" class="form-label">Or Enter Image URL</label>
+        <input type="url"
+               name="imageUrl"
+               id="imageUrl"
+               class="form-control"
+               placeholder="https://example.com/hotel-image.jpg" />
+    </div>
+
+    <div class="mb-3">
+        <img id="imagePreview"
+             src="#"
+             alt="Image preview"
+             style="display:none; max-width:300px; max-height:200px; object-fit:cover;"
+             class="rounded" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Manage" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const imageInput = document.getElementById("imageFile");
+        const imagePreview = document.getElementById("imagePreview");
+        const imageUrlInput = document.getElementById("imageUrl");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = "block";
+                imageUrlInput.value = "";
+            }
+        });
+
+        imageUrlInput.addEventListener("input", function () {
+            if (imageInput.files.length > 0) {
+                imageInput.value = "";
+            }
+
+            if (this.value.trim()) {
+                imagePreview.src = this.value;
+                imagePreview.style.display = "block";
+            } else {
+                imagePreview.style.display = "none";
+            }
+        });
+
+        imagePreview.addEventListener("error", function () {
+            this.style.display = "none";
+        });
+    </script>
+}

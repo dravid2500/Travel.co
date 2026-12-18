@@ -1,0 +1,87 @@
+
+@model assignment.Models.CarRental
+
+@{
+    ViewData["Title"] = "Car Rental Details";
+}
+
+<div class="container mt-4">
+
+    <h1>Car Rental Details</h1>
+
+    <div class="card shadow-sm">
+
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.CarModel"
+                 style="width: 100%; height: 350px; object-fit: cover;" />
+        }
+        else
+        {
+            <div class="no-car-image" style="height: 350px;">
+                <i class="fa-solid fa-car"></i>
+                <span>No image available</span>
+            </div>
+        }
+
+        <div class="card-body p-4">
+
+            <h3 class="card-title">@Model.CarModel</h3>
+
+            <hr />
+
+            <p>
+                <strong>Rental Company:</strong> @Model.RentalCompany
+            </p>
+
+            <p>
+                <strong>Car Model:</strong> @Model.CarModel
+            </p>
+
+            <p>
+                <strong>Car Type:</strong> @Model.CarType
+            </p>
+
+            <p>
+                <strong>Pickup Location:</strong> @Model.PickupLocation
+            </p>
+
+            <p>
+                <strong>Price Per Day:</strong> @Model.PricePerDay.ToString("C")
+            </p>
+
+            <p>
+                <strong>Cars Available:</strong> @Model.CarsAvailable
+            </p>
+
+            <hr />
+
+            @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Traveller"))
+            {
+                <a asp-controller="Booking"
+                   asp-action="Create"
+                   asp-route-serviceType="CarRental"
+                   asp-route-listingId="@Model.CarRentalId"
+                   class="btn btn-primary">
+                    Book Car Rental
+                </a>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-primary">
+                    Login to Book
+                </a>
+            }
+
+            <a asp-controller="CarRental"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Car Rentals
+            </a>
+
+        </div>
+    </div>
+</div>

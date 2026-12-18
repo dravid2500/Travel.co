@@ -1,0 +1,69 @@
+
+@model IEnumerable<assignment.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Manage Car Rentals";
+}
+
+<h1>Manage Car Rentals</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Car Rental</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+    <tr>
+        <th>Image</th>
+        <th>Rental Company</th>
+        <th>Car Model</th>
+        <th>Car Type</th>
+        <th>Pickup Location</th>
+        <th>Price Per Day</th>
+        <th>Cars Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var car in Model)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrEmpty(car.ImageUrl))
+                {
+                    <img src="@car.ImageUrl"
+                         alt="@car.CarModel"
+                         style="width:100px; height:65px; object-fit:cover;"
+                         class="rounded" />
+                }
+                else
+                {
+                    <span class="text-muted">No image</span>
+                }
+            </td>
+            <td>@car.RentalCompany</td>
+            <td>@car.CarModel</td>
+            <td>@car.CarType</td>
+            <td>@car.PickupLocation</td>
+            <td>@car.PricePerDay.ToString("C")</td>
+            <td>@car.CarsAvailable</td>
+            <td>
+                <a asp-action="Edit"
+                   asp-route-id="@car.CarRentalId"
+                   class="btn btn-warning btn-sm">Edit</a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@car.CarRentalId"
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,84 @@
+
+@model IEnumerable<assignment.Models.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+@if (TempData["BookingMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["BookingMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You haven't made any bookings yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Booking Reference</th>
+                <th>Service</th>
+                <th>Listing ID</th>
+                <th>Quantity</th>
+                <th>Service Date</th>
+                <th>Duration</th>
+                <th>Total Price</th>
+                <th>Booked On</th>
+                <th>Listing</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.BookingId</td>
+                    <td>@booking.ServiceType</td>
+                    <td>@booking.ListingId</td>
+                    <td>@booking.Quantity</td>
+                    <td>@(booking.ServiceDate?.ToString("MMM dd, yyyy") ?? "N/A")</td>
+                    <td>
+                        @if (booking.ServiceType == "Hotel")
+                        {
+                            @($"{booking.Duration} nights")
+                        }
+                        else if (booking.ServiceType == "CarRental")
+                        {
+                            @($"{booking.Duration} days")
+                        }
+                        else
+                        {
+                            @("N/A")
+                        }
+                    </td>
+                    <td>@booking.TotalPrice.ToString("C")</td>
+                    <td>@booking.BookingDate.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        @if (booking.ServiceType == "Flight")
+                        {
+                            <a asp-controller="Flight" asp-action="Details" asp-route-id="@booking.ListingId">View Flight</a>
+                        }
+                        else if (booking.ServiceType == "Hotel")
+                        {
+                            <a asp-controller="Hotel" asp-action="Details" asp-route-id="@booking.ListingId">View Hotel</a>
+                        }
+                        else if (booking.ServiceType == "CarRental")
+                        {
+                            <a asp-controller="CarRental" asp-action="Details" asp-route-id="@booking.ListingId">View Car Rental</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>

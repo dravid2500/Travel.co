@@ -1,0 +1,96 @@
+
+@model assignment.Models.Flight
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<div class="flight-details-page">
+
+    <a asp-area="" asp-controller="Flight" asp-action="Index" class="back-link">
+        &larr; Back to Flights
+    </a>
+
+    <h1>Flight Details</h1>
+    <p class="subtitle">Selected flight information.</p>
+
+    <div class="details-card">
+
+        <div class="airline-heading">
+            <h2>@Model.Airline</h2>
+            <span>Flight #@Model.Id</span>
+        </div>
+
+        <hr />
+
+        <div class="route-details">
+
+            <div class="location">
+                <span class="label">Departure</span>
+                <h2>@Model.DepartureCity</h2>
+                <h3>@Model.DepartureTime.ToString("HH:mm")</h3>
+                <p>@Model.DepartureTime.ToString("dddd, MMMM dd, yyyy")</p>
+            </div>
+
+            <div class="route-arrow">
+                ─────────→
+            </div>
+
+            <div class="location">
+                <span class="label">Arrival</span>
+                <h2>@Model.ArrivalCity</h2>
+                <h3>@Model.ArrivalTime.ToString("HH:mm")</h3>
+                <p>@Model.ArrivalTime.ToString("dddd, MMMM dd, yyyy")</p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <div class="flight-information">
+            <div>
+                <span class="label">Available Seats</span>
+                <h3>@Model.AvailableSeats</h3>
+            </div>
+
+            <div>
+                <span class="label">Ticket Price</span>
+                <h3>$@Model.Price.ToString("0.00")</h3>
+            </div>
+        </div>
+
+        <div class="details-actions">
+            @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Traveller"))
+            {
+                <a asp-area=""
+                   asp-controller="Booking"
+                   asp-action="Create"
+                   asp-route-serviceType="Flight"
+                   asp-route-listingId="@Model.Id"
+                   class="back-button">
+                    Book Flight
+                </a>
+            }
+            else if (!User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="back-button">
+                    Login to Book
+                </a>
+            }
+
+            <a asp-area=""
+               asp-controller="Flight"
+               asp-action="Index"
+               class="back-button">
+                Back to Search
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    
+</style>
